@@ -1,6 +1,7 @@
 ---
 name: dashboard-design
-description: Designs dashboard layouts with KPI hierarchy, component selection, and attention choreography. Use when creating dashboards, KPI displays, monitoring screens, or executive summary views.
+description: >-
+  Designs single-screen dashboards: which KPIs lead, which component shows each metric (KPI tile, sparkline, bullet graph, sorted bar), and a layout that passes the 5-second test. Use when the user is building or restructuring a dashboard, KPI or metrics page, scorecard, ops/monitoring screen, or executive overview — in Tableau, Power BI, Looker, Streamlit, Grafana, React, or a mock-up — or asks what to put on one. Not for a single chart (data-visualization) or for auditing an existing dashboard (visualization-review).
 allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_contrast.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_palette.py" *)
 ---
 

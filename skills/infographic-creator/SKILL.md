@@ -1,6 +1,7 @@
 ---
 name: infographic-creator
-description: Designs the layout, color strategy, and narrative structure of data-driven infographics. Use when creating infographics, visual summaries, one-page data reports, or combining multiple data points into a single visual.
+description: >-
+  Designs data-driven infographics: storyboarding several facts into one coherent visual story, panel layout, color strategy, and accessible output. Use when the user wants an infographic, one-pager, visual fact sheet, annual-report or impact summary, social-media data graphic, or poster that combines multiple statistics into a single shareable visual. Not for interactive dashboards (dashboard-design) or a single chart (data-visualization).
 allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_contrast.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_palette.py" *)
 ---
 

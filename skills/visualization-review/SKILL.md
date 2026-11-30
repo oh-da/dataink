@@ -1,6 +1,7 @@
 ---
 name: visualization-review
-description: Critiques and improves existing data visualizations using a prioritized rule system (P0 accessibility and integrity, P1 clarity, P2 polish). Use when reviewing charts, auditing dashboards, checking accessibility compliance, or identifying anti-patterns.
+description: >-
+  Critiques existing charts, dashboards, and infographics with a prioritized rule system — P0 integrity and accessibility (misleading scales, color-only encoding, WCAG contrast measured by script), P1 clarity, P2 polish — and returns a report with concrete fixes. Use when the user shares a chart image, screenshot, or plotting code and asks what's wrong with it, whether it's misleading, accessible, or colorblind-safe, how to improve it, or wants a dashboard audited before it ships. Also run it on charts this plugin just generated.
 allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_contrast.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_palette.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_rtl.py" *)
 ---
 
@@ -34,7 +35,21 @@ When the input is an image, first sample the actual hex values (title and label 
 If the visualization contains Hebrew or Arabic text, check the glyph order — whole words reversed (e.g. "םילשורי" for "ירושלים") is a blocking P0 (rule 7); `check_rtl.py` prints the correct handling. Left-to-right bars and axes are correct for RTL languages (numbers are LTR) — do not flag them.
 
 ### Step 3: Generate Report
-Prioritized: P0 issues first with specific fixes, then P1 with suggested redesigns, then P2 polish suggestions. If a level is clean, state "No issues found."
+Use this structure so the most serious problems are read first:
+
+```
+**Verdict:** <one line: ship / fix P0s first / redesign>
+
+## P0 — Must fix
+- **<Rule name>** — <the specific element> → <the concrete fix>  [evidence: e.g. "contrast 2.2:1 (check_contrast.py)"]
+
+## P1 — Strongly recommended
+- ...
+
+## P2 — Polish
+- ...
+```
+Write "No issues found." under any clean level rather than omitting it — that tells the reader the level was checked. Cite the exact element (series name, axis, panel) rather than a general category.
 
 ### Step 4: Apply Fixes (if requested)
 Apply the report's recommendations following the design rules in the data-visualization skill (`../data-visualization/references/design-principles.md` and `../../assets/core-standards.md`). Re-run the relevant checks afterward to verify resolution.

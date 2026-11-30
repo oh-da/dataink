@@ -43,8 +43,10 @@ DATAINK_LAYOUT = dict(
     title=dict(x=0, xanchor="left", font=dict(size=16)),   # left-aligned action title
     xaxis=dict(showgrid=False, linecolor="#B0B0B0", ticks="outside",
                tickcolor="#B0B0B0", tickfont=dict(color="#606060"), tickangle=0),
-    yaxis=dict(showgrid=False, linecolor="#B0B0B0", rangemode="tozero",  # zero baseline
+    yaxis=dict(showgrid=False, linecolor="#B0B0B0",
                tickfont=dict(color="#606060")),
+    # bar charts: fig.update_yaxes(rangemode="tozero")  — zero baseline is required for bars only;
+    # line charts may use a tight range so the trend stays visible
     showlegend=False,        # direct-label with annotations instead
     margin=dict(l=60, r=120, t=60, b=40),  # right margin for end-of-line labels
 )
@@ -67,14 +69,14 @@ HIGHLIGHT, BASELINE = "#0072B2", "#949494"
       "grid": false, "labelAngle": 0
     },
     "title": {"anchor": "start", "fontSize": 16, "fontWeight": "bold", "color": "#333333"},
-    "legend": {"disable": true},
+    "legend": {"orient": "top", "direction": "horizontal", "title": null},
     "bar": {"color": "#949494"},
     "line": {"color": "#949494"},
     "font": "sans-serif"
   }
 }
 ```
-Direct labels: add a `text` mark layer at the series' last point. Highlight one series with a conditional color: `{"condition": {"test": "datum.region === 'A'", "value": "#0072B2"}, "value": "#949494"}`. Bars: quantitative scale gets `"scale": {"zero": true}`.
+Direct labels: add a `text` mark layer at the series' last point and set `"legend": null` on that chart's color encoding. Keep the legend for continuous color scales (heatmaps, choropleths) — there is no direct-label substitute. Highlight one series with a conditional color: `{"condition": {"test": "datum.region === 'A'", "value": "#0072B2"}, "value": "#949494"}`. Bars: quantitative scale gets `"scale": {"zero": true}`.
 
 ## RTL text (Hebrew, Arabic)
 

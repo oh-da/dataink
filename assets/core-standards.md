@@ -13,7 +13,7 @@ These rules apply to every chart, dashboard, infographic, table, and report. Ind
 ## Integrity (non-negotiable)
 
 - Bar charts always have a zero baseline.
-- Never use 3D graphics or secondary (right-hand) y-axes.
+- Never use 3D graphics or secondary (right-hand) y-axes — split into two charts sharing the x-axis instead.
 - Avoid pie/donut charts. If the user insists: ≤5 slices, direct labels, sorted by size — and suggest a sorted bar chart as the preferred alternative.
 - Annotate uncertainty where applicable. Define metrics clearly. Never imply causation from correlation.
 
@@ -33,9 +33,9 @@ These rules apply to every chart, dashboard, infographic, table, and report. Ind
 
 ## Branding workflow
 
-1. Check `brand-colors.md` and `brand-fonts.md` (this directory).
-2. **If found:** use 1–2 brand highlight colors; mute everything else. If the brand color is too light against the background, substitute bold black or a complementary dark color.
-3. **If not found:** grey baseline + one vivid highlight (blue), from the CVD-safe palettes in `accessible-palettes.md`.
+1. Check `brand-colors.md` and `brand-fonts.md` (this directory). They ship with `[Insert …]` placeholders — treat placeholders as "no brand defined."
+2. **If filled in:** use 1–2 brand highlight colors; mute everything else. If the brand color is too light against the background, substitute bold black or a complementary dark color.
+3. **If not filled in:** grey baseline + one vivid highlight (blue), from the CVD-safe palettes in `accessible-palettes.md`.
 4. Dark backgrounds reverse the contrast rules: dark baseline, white/bright highlights.
 
 ## Validation

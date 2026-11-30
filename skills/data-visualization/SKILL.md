@@ -1,6 +1,7 @@
 ---
 name: data-visualization
-description: Selects, designs, and refines data visualizations for clarity, accuracy, and accessibility. Use when choosing chart types, improving graphs, reducing clutter, applying brand colors, or designing individual charts.
+description: >-
+  Selects, designs, and refines individual charts for clarity, accuracy, and accessibility, with ready-made compliant themes for matplotlib, plotly, and vega-lite. Use whenever the user wants to plot or chart data, pick between chart types (line vs bar vs scatter, "should this be a pie?"), make a graph clearer or less cluttered, highlight one series, apply brand colors to a chart, or write chart code — even if they only say "visualize this" or paste a dataframe. For multi-panel screens use dashboard-design; for critiquing a chart that already exists use visualization-review.
 allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_contrast.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_palette.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_rtl.py" *)
 ---
 
