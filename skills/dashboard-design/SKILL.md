@@ -2,7 +2,7 @@
 name: dashboard-design
 description: >-
   Designs single-screen dashboards: which KPIs lead, which component shows each metric (KPI tile, sparkline, bullet graph, sorted bar), and a layout that passes the 5-second test. Use when the user is building or restructuring a dashboard, KPI or metrics page, scorecard, ops/monitoring screen, or executive overview — in Tableau, Power BI, Looker, Streamlit, Grafana, React, or a mock-up — or asks what to put on one. Not for a single chart (data-visualization) or for auditing an existing dashboard (visualization-review).
-allowed-tools: Bash(python3 *)
+allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_contrast.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_palette.py" *)
 ---
 
 # Dashboard Design
@@ -35,8 +35,8 @@ Top row: primary KPIs, large and left-aligned. Middle: supporting charts. Bottom
 ### Step 5: Apply Branding, Color, and Accessibility
 Follow the branding workflow in `../../assets/core-standards.md`. On dashboards, alert states (red) should be the only vivid color. Verify contrast deterministically:
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/../../scripts/check_contrast.py" '#FG' '#BG'
-python3 "${CLAUDE_SKILL_DIR}/../../scripts/check_palette.py" '#hex1,#hex2,...'
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_contrast.py" '#FG' '#BG'
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_palette.py" '#hex1,#hex2,...'
 ```
 
 ### Step 6: Validate — 5-Second Test

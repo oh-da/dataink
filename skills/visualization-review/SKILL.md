@@ -2,7 +2,7 @@
 name: visualization-review
 description: >-
   Critiques existing charts, dashboards, and infographics with a prioritized rule system — P0 integrity and accessibility (misleading scales, color-only encoding, WCAG contrast measured by script), P1 clarity, P2 polish — and returns a report with concrete fixes. Use when the user shares a chart image, screenshot, or plotting code and asks what's wrong with it, whether it's misleading, accessible, or colorblind-safe, how to improve it, or wants a dashboard audited before it ships. Also run it on charts this plugin just generated.
-allowed-tools: Bash(python3 *)
+allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_contrast.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_palette.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_rtl.py" *)
 ---
 
 # Visualization Review
@@ -26,9 +26,13 @@ Work through `references/review-rules.md` in priority order. Any P0 failure is a
 
 For contrast and palette rules (P0 rules 4–5), verify deterministically when colors are known — do not eyeball:
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/../../scripts/check_contrast.py" '#FG' '#BG'
-python3 "${CLAUDE_SKILL_DIR}/../../scripts/check_palette.py" '#hex1,#hex2,...'
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_contrast.py" '#FG' '#BG'
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_palette.py" '#hex1,#hex2,...'
 ```
+
+When the input is an image, first sample the actual hex values (title and label text, data marks, background) from the image, then run the scripts on those values. If the colors cannot be determined, report rules 4-5 as "not verified" instead of guessing a verdict.
+
+If the visualization contains Hebrew or Arabic text, check the glyph order — whole words reversed (e.g. "םילשורי" for "ירושלים") is a blocking P0 (rule 7); `check_rtl.py` prints the correct handling. Left-to-right bars and axes are correct for RTL languages (numbers are LTR) — do not flag them.
 
 ### Step 3: Generate Report
 Use this structure so the most serious problems are read first:

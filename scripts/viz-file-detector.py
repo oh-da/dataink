@@ -4,12 +4,15 @@ toward running the DataInk visualization-review skill.
 
 Receives the Claude Code hook payload on stdin (JSON with tool_name and
 tool_input). If the written/edited file is code that uses a charting library,
-emits additionalContext suggesting a P0 review. Always exits 0 — a detector
-must never block the session.
+emits additionalContext suggesting a P0 review. Nudges at most once per file
+per session — repeated edits to the same chart stay silent. Always exits 0 —
+a detector must never block the session.
 """
 import json
+import os
 import re
 import sys
+import tempfile
 
 CODE_EXTENSIONS = (
     ".py", ".ipynb", ".r", ".rmd", ".qmd", ".jl",
@@ -31,6 +34,24 @@ SIGNATURES = re.compile(
 )
 # A .json file is only a chart if it is a Vega/Vega-Lite spec.
 VEGA_SPEC = re.compile(r"vega\.github\.io/schema|\"mark\"\s*:", re.IGNORECASE)
+
+
+def already_nudged(session_id: str, file_path: str) -> bool:
+    """Record the nudge in a per-session temp file; True if already sent."""
+    safe = re.sub(r"[^A-Za-z0-9_-]", "", session_id)[:64] or "unknown"
+    state = os.path.join(tempfile.gettempdir(), f"dataink-viz-nudged-{safe}.txt")
+    try:
+        with open(state, encoding="utf-8") as f:
+            if file_path in f.read().splitlines():
+                return True
+    except OSError:
+        pass
+    try:
+        with open(state, "a", encoding="utf-8") as f:
+            f.write(file_path + "\n")
+    except OSError:
+        pass  # can't record: still nudge rather than stay silent
+    return False
 
 
 def main():
@@ -58,6 +79,9 @@ def main():
 
     pattern = VEGA_SPEC if lowered.endswith(".json") else SIGNATURES
     if not pattern.search(text):
+        return
+
+    if already_nudged(str(payload.get("session_id") or ""), file_path):
         return
 
     print(json.dumps({

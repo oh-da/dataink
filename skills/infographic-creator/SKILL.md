@@ -2,7 +2,7 @@
 name: infographic-creator
 description: >-
   Designs data-driven infographics: storyboarding several facts into one coherent visual story, panel layout, color strategy, and accessible output. Use when the user wants an infographic, one-pager, visual fact sheet, annual-report or impact summary, social-media data graphic, or poster that combines multiple statistics into a single shareable visual. Not for interactive dashboards (dashboard-design) or a single chart (data-visualization).
-allowed-tools: Bash(python3 *)
+allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_contrast.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_palette.py" *)
 ---
 
 # Infographic Creator
@@ -33,8 +33,8 @@ Use preattentive attributes (color, size, position) to guide the audience throug
 ### Step 5: Accessibility Check
 Verify deterministically — do not eyeball contrast:
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/../../scripts/check_contrast.py" '#FG' '#BG'
-python3 "${CLAUDE_SKILL_DIR}/../../scripts/check_palette.py" '#hex1,#hex2,...'
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_contrast.py" '#FG' '#BG'
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_palette.py" '#hex1,#hex2,...'
 ```
 Add redundant encoding; draft alt text per panel for web output.
 

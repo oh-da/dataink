@@ -2,7 +2,7 @@
 name: data-visualization
 description: >-
   Selects, designs, and refines individual charts for clarity, accuracy, and accessibility, with ready-made compliant themes for matplotlib, plotly, and vega-lite. Use whenever the user wants to plot or chart data, pick between chart types (line vs bar vs scatter, "should this be a pie?"), make a graph clearer or less cluttered, highlight one series, apply brand colors to a chart, or write chart code — even if they only say "visualize this" or paste a dataframe. For multi-panel screens use dashboard-design; for critiquing a chart that already exists use visualization-review.
-allowed-tools: Bash(python3 *)
+allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_contrast.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_palette.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_rtl.py" *)
 ---
 
 # Data Visualization Expert
@@ -12,6 +12,8 @@ The user's request: "$ARGUMENTS"
 ## Critical Constraints
 
 All shared rules in `../../assets/core-standards.md` apply — accessibility (no color-only encoding, WCAG AA contrast, CVD-safe palettes), integrity (zero-baseline bars, no 3D, no dual y-axes, avoid pies), the 10% highlighting rule, and action titles. Read that file before designing.
+
+Hebrew/Arabic text: only the text is RTL — chart geometry stays left-to-right (numbers are LTR in Hebrew too). Follow the RTL section in core-standards and the RTL recipe in `references/code-recipes.md`; never mirror axes or bar order.
 
 ## Instructions
 
@@ -33,10 +35,11 @@ Action title, axis units and time grain, annotate the key pattern directly on th
 ### Step 6: Accessibility Check
 Verify deterministically — do not eyeball contrast:
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/../../scripts/check_contrast.py" '#FG' '#BG'
-python3 "${CLAUDE_SKILL_DIR}/../../scripts/check_palette.py" '#hex1,#hex2,...'
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_contrast.py" '#FG' '#BG'
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_palette.py" '#hex1,#hex2,...'
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_rtl.py" 'the chart title'   # if any text is Hebrew/Arabic
 ```
-Add redundant encoding where color carries meaning; draft alt text for web/BI output.
+Add redundant encoding where color carries meaning; draft alt text for web/BI output. For RTL text, render a test image and read one label back — reversed glyph order is invisible in code.
 
 ### Step 7: Validate
 Run the "where are your eyes drawn?" test (see core-standards). If the gaze misses the insight, return to Step 3.

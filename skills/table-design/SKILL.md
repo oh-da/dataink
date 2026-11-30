@@ -2,7 +2,7 @@
 name: table-design
 description: >-
   Designs clear, readable data tables: row/column structure, sort order, number formatting and alignment, light delineation, summary rows, and accessible HTML. Use when the user is formatting or building a table for people to read — financial or KPI tables, comparison or pricing tables, reference/lookup tables, report appendices, pandas/HTML/markdown/LaTeX/Excel tables — or when exact values matter more than the pattern. Not for database schema or table-structure design.
-allowed-tools: Bash(python3 *)
+allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_contrast.py" *)
 ---
 
 # Table Design
@@ -17,11 +17,12 @@ All shared rules in `../../assets/core-standards.md` apply (contrast, no color-o
 - The data must dominate — structure (rules, fills, borders) stays in the background.
 - Never center-align numbers or their headers.
 - Avoid tables in live presentations — they pull audiences into reading mode.
+- RTL documents (Hebrew/Arabic): text columns right-align (the text rule flips); numbers keep LTR digits and stay right-aligned. For HTML in an RTL document, set `dir="rtl"` on the table so the lookup column sits on the right.
 
 ## Instructions
 
 ### Step 1: Confirm the Medium
-Verify a table is right: individual values, precise lookup, mixed units, or audit/appendix detail. Otherwise route to the data-visualization skill.
+Verify a table is right: individual values, precise lookup, mixed units, or audit/appendix detail. Otherwise route to data-visualization.
 
 ### Step 2: Structure Rows and Columns
 - Put the items being compared in **rows**, the measures in **columns** (scanning down a column compares values fastest).
@@ -47,7 +48,7 @@ Verify a table is right: individual values, precise lookup, mixed units, or audi
 - To add at-a-glance magnitude without losing precision, overlay a heatmap fill or embed bars/sparklines — follow the branding workflow and 10% rule in `../../assets/core-standards.md`.
 - Verify fill/text contrast:
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/../../scripts/check_contrast.py" '#TEXT' '#FILL'
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_contrast.py" '#TEXT' '#FILL'
 ```
 
 ### Step 7: Accessibility and Output

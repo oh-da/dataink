@@ -98,7 +98,7 @@ def main(argv):
     if "--bg" in argv:
         i = argv.index("--bg")
         if i + 1 >= len(argv):
-            print("error: --bg needs a color, e.g. --bg '#FFFFFF'")
+            print("error: --bg requires a color argument")
             return 2
         bg = argv[i + 1]
         if bg in args:
