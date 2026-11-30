@@ -12,18 +12,25 @@ import re
 import sys
 
 CODE_EXTENSIONS = (
-    ".py", ".ipynb", ".r", ".R", ".Rmd", ".jl",
+    ".py", ".ipynb", ".r", ".rmd", ".qmd", ".jl",
     ".js", ".jsx", ".ts", ".tsx", ".mjs", ".svelte", ".vue",
-    ".html", ".htm", ".json", ".vg.json", ".vl.json",
+    ".html", ".htm", ".json",
 )
 
-# word-ish signatures of charting libraries
+# Dependency manifests and vendored code mention chart libraries without
+# drawing anything; nudging on them is noise.
+SKIP_NAMES = ("package.json", "package-lock.json", "tsconfig.json", "composer.json")
+SKIP_DIRS = ("/node_modules/", "/site-packages/", "/.venv/", "/dist/", "/build/")
+
+# Signatures of code that renders a chart. Bare <svg viewBox> is deliberately
+# absent: inline icons would trigger it in nearly every front-end file.
 SIGNATURES = re.compile(
     r"matplotlib|pyplot|seaborn|plotly|altair|bokeh|vega|echarts|highcharts"
-    r"|recharts|chart\.js|chartjs|nivo|visx|ggplot|plotnine|d3\.(select|scale|axis)"
-    r"|<svg[^>]*viewBox",
+    r"|recharts|chart\.js|chartjs|nivo|visx|ggplot|plotnine|d3\.(select|scale|axis)",
     re.IGNORECASE,
 )
+# A .json file is only a chart if it is a Vega/Vega-Lite spec.
+VEGA_SPEC = re.compile(r"vega\.github\.io/schema|\"mark\"\s*:", re.IGNORECASE)
 
 
 def main():
@@ -34,7 +41,10 @@ def main():
 
     tool_input = payload.get("tool_input") or {}
     file_path = tool_input.get("file_path") or ""
-    if not file_path.endswith(CODE_EXTENSIONS):
+    lowered = file_path.lower()
+    if not lowered.endswith(CODE_EXTENSIONS):
+        return
+    if lowered.rsplit("/", 1)[-1] in SKIP_NAMES or any(d in lowered for d in SKIP_DIRS):
         return
 
     # Prefer the just-written content from the payload; fall back to disk.
@@ -46,7 +56,8 @@ def main():
         except OSError:
             return
 
-    if not SIGNATURES.search(text):
+    pattern = VEGA_SPEC if lowered.endswith(".json") else SIGNATURES
+    if not pattern.search(text):
         return
 
     print(json.dumps({

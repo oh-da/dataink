@@ -1,6 +1,7 @@
 ---
 name: data-storyteller
-description: Structures the narrative arc, flow, and logic of data-driven presentations and reports. Use when building slide decks, structuring executive summaries, outlining reports, framing decisions, or improving narrative flow.
+description: >-
+  Structures the narrative of data-driven presentations and reports: the Big Idea, a three-act arc with the audience as protagonist, action titles, and a clear call to action, validated by reading titles in sequence. Use when the user needs to turn analysis into a deck or memo storyline, outline slides, write an executive summary, pitch a recommendation or budget ask to leadership, or says their findings "don't land" — before any slides are built. Produces the storyline and slide titles; pair with a deck-building tool for the actual .pptx.
 ---
 
 # Data Storytelling Expert
@@ -44,3 +45,12 @@ Chronological (build credibility with a new audience) vs. Lead with the Ending (
 2. Big Idea: "Reallocating $50k from marketing to product development sustains growth while cutting acquisition costs 30%."
 3. Three acts: product success → tension (marketing costs eating margins) → call to action.
 4. Horizontal logic: 5–7 action titles that read as a coherent paragraph.
+
+## Output
+Deliver the storyline, not the slides: the Big Idea, the ordered list of action titles (one per slide or section) with the single chart or evidence each needs, and the call to action. Hand chart design to the data-visualization skill and file generation to whatever deck tool the user has.
+
+## Troubleshooting
+
+**"Just show all the data and let them decide":** an unfiltered data dump hands the analysis back to the audience. Lead with the recommendation and move the full detail to an appendix.
+
+**No clear call to action yet:** the analysis isn't finished. Ask what decision the audience owns, then frame the ask around that decision.

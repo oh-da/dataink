@@ -12,6 +12,12 @@ Default color palettes for color-vision-deficiency (CVD) safety and WCAG complia
 
 Use categorical palettes when groups have no inherent order (e.g., product lines, regions).
 
+**Contrast on white backgrounds:** CVD-safe is not the same as WCAG-safe. Measured against `#FFFFFF`, only these meet the 3:1 non-text threshold:
+- Okabe-Ito: `#0072B2` (5.2), `#D55E00` (3.9), `#009E73` (3.4), `#CC79A7` (3.1), `#000000`
+- Paul Tol: `#332288` (12.2), `#117733` (5.7), `#CC6677` (3.7), `#999933` (3.0)
+
+Orange `#E69F00` (2.3), sky blue `#56B4E9` (2.3), yellow `#F0E442` (1.3), `#88CCEE`, `#44AA99`, and `#DDCC77` fail on white. Use them on dark backgrounds, as large fills that carry a direct label, or with a dark outline. Do not use them for thin lines or small points on white. Re-check any final palette with `check_palette.py '<colors>' --bg '<background>'`.
+
 ## Sequential (Low-to-High)
 
 **Viridis:** Perceptually uniform, CVD-safe, prints well in grayscale. Use for continuous quantitative scales (e.g., heatmaps, choropleths).
@@ -38,7 +44,8 @@ Ensure the midpoint color is neutral (white or light grey) so it reads as "zero.
 
 | Scenario | Palette type | Default recommendation |
 |---|---|---|
-| Comparing categories (≤8) | Categorical | Okabe-Ito |
+| Comparing categories (≤5, white background) | Categorical | Okabe-Ito white-safe subset (above) |
+| Comparing categories (6–8) | Categorical | Full Okabe-Ito + direct labels or markers |
 | Heatmap / density | Sequential | Viridis |
 | Above/below target | Diverging | ColorBrewer RdBu |
 | Maximum CVD safety | Sequential | Cividis |

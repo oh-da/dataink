@@ -1,6 +1,7 @@
 ---
 name: table-design
-description: Designs clear, readable data tables — structure, alignment, number formatting, grouping, and summary rows. Use when presenting exact values, building reference or lookup tables, formatting tabular reports, or when a chart is the wrong medium.
+description: >-
+  Designs clear, readable data tables: row/column structure, sort order, number formatting and alignment, light delineation, summary rows, and accessible HTML. Use when the user is formatting or building a table for people to read — financial or KPI tables, comparison or pricing tables, reference/lookup tables, report appendices, pandas/HTML/markdown/LaTeX/Excel tables — or when exact values matter more than the pattern. Not for database schema or table-structure design.
 allowed-tools: Bash(python3 *)
 ---
 
@@ -8,7 +9,7 @@ allowed-tools: Bash(python3 *)
 
 The user's request: "$ARGUMENTS"
 
-Tables communicate through reading, not perception: use them when the audience needs to look up individual values, compare precise numbers, or see multiple units of measure side by side. If the message is a pattern, trend, or comparison, switch to the visualizing-data skill.
+Tables communicate through reading, not perception: use them when the audience needs to look up individual values, compare precise numbers, or see multiple units of measure side by side. If the message is a pattern, trend, or comparison, switch to the data-visualization skill.
 
 ## Critical Constraints
 
@@ -20,7 +21,7 @@ All shared rules in `../../assets/core-standards.md` apply (contrast, no color-o
 ## Instructions
 
 ### Step 1: Confirm the Medium
-Verify a table is right: individual values, precise lookup, mixed units, or audit/appendix detail. Otherwise route to visualizing-data.
+Verify a table is right: individual values, precise lookup, mixed units, or audit/appendix detail. Otherwise route to the data-visualization skill.
 
 ### Step 2: Structure Rows and Columns
 - Put the items being compared in **rows**, the measures in **columns** (scanning down a column compares values fastest).
